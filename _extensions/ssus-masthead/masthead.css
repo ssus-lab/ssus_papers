@@ -130,7 +130,7 @@ p, blockquote {
 .ssus-author-sep { color: var(--ssus-slate); }
 
 /* per-author numbering: each connected name carries a superscript; the
-   affiliations line repeats the numbers as one group per author —
+   affiliations repeat the numbers, one line per author —
    CSS counters keyed on the same non-empty-affiliations condition */
 .ssus-authors { counter-reset: ssusaffil; }
 .ssus-has-affil::after {
@@ -148,8 +148,8 @@ p, blockquote {
 }
 .ssus-affiliation {
   counter-increment: ssusaffilgrp;
+  display: block;
 }
-.ssus-affiliation + .ssus-affiliation { margin-left: 1.6em; }
 .ssus-affiliation::before {
   content: counter(ssusaffilgrp);
   font-size: 0.8em;
