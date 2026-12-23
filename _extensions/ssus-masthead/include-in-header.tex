@@ -79,9 +79,14 @@
 % right, the label run in like the abstract's. A paragraph indented by
 % \hspace wrapped its second line to the left margin, and justification
 % stretched a short list's spaces. The margins are set as \leftskip and
-% \rightskip, not by a list, whose \addvspace would cancel the -3em.
+% \rightskip, not by a list, whose \addvspace would open a gap under the
+% abstract. The environment adds no space above itself: before-body.tex
+% sets the abstract's trailing 3em only when no keywords follow, so the
+% keywords sit directly under an abstract and, without one, under the
+% footer rule. A -3em here pulled them into the rule and the date line
+% whenever the abstract was empty, as in an online supplement.
 \newenvironment{keywords}
-{\par\vskip -3em
+{\par
  \begingroup
  \leftskip=\absleftindent
  \rightskip=\dimexpr\absrightindent\relax plus 1fil

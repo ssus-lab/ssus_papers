@@ -55,11 +55,16 @@ Spatial Science and Urban Systems \textperiodcentered{} UC Irvine
 \endgroup
 \vspace{6mm}
 
+% The abstract's trailing space goes in only when no keywords follow; the
+% keywords environment closes with the same 3em itself.
 $if(abstract)$
 \begin{abstract}
 $abstract$
 \end{abstract}
+$if(keywords)$
+$else$
 \vskip 3em
+$endif$
 $endif$
 
 $if(keywords)$
